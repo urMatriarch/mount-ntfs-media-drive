@@ -16,15 +16,15 @@ fi
 echo "Found a disk at: $diskSearch"
 
 if [[ -z $2 ]]; then
-    read -p "Would you like to mount the disk to /run/media? [y/n]: " mountResponse
+    read -p "Would you like to mount the disk to /run/media/$USER? [y/n]: " mountResponse
     case "$mountResponse" in
         "" | "y" | "Y")
-            mountSearch="/run/meda" ;;
+            mountSearch="/run/media/$USER" ;;
 
         "n" | "N")
-            read -p "Please input a location to mount the media disk [/run/media/$USER]: " mountSearch
+            read -p "Please input a location to mount the media disk [/run/media]: " mountSearch
             if [[ -z $mountSearch ]]; then
-                mountSearch="/run/media/$USER"
+                mountSearch="/run/media"
             fi ;;
         *)
             mountSearch="/run/media";;
